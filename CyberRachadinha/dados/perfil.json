@@ -1,0 +1,22 @@
+{
+  "versao": 1,
+  "creditos": 124,
+  "vitorias": 0,
+  "derrotas": 3,
+  "empates": 0,
+  "melhorias": {
+    "turbo": 0,
+    "nitro": 0,
+    "escudos": 0,
+    "motor": 0
+  },
+  "personagem": "bolsotron",
+  "melhor_pontuacao": 1230,
+  "perguntas_concluidas": [
+    "PY-02",
+    "PY-06",
+    "PY-04",
+    "PY-07",
+    "PY-03"
+  ]
+}

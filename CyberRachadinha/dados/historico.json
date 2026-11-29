@@ -1,0 +1,50 @@
+[
+  {
+    "resultado": "derrota",
+    "personagem": "BolsoTron",
+    "rival": "Luladroid",
+    "pista": "Esplanada 2077",
+    "tempo_jogador": 36.001,
+    "tempo_cpu": 12.413,
+    "pontuacao": 967,
+    "creditos": 8,
+    "eventos": [
+      "Pix de campanha",
+      "Rachadinha de Bytes",
+      "Discurso Holográfico"
+    ],
+    "data": "2026-11-29 16:18:04"
+  },
+  {
+    "resultado": "derrota",
+    "personagem": "Luladroid",
+    "rival": "BolsoTron",
+    "pista": "Esplanada 2077",
+    "tempo_jogador": 14.119,
+    "tempo_cpu": 12.351,
+    "pontuacao": 1230,
+    "creditos": 8,
+    "eventos": [
+      "CPI dos Parafusos",
+      "Imposto surpresa",
+      "Guichê 2077"
+    ],
+    "data": "2026-11-29 16:19:07"
+  },
+  {
+    "resultado": "derrota",
+    "personagem": "BolsoTron",
+    "rival": "Luladroid",
+    "pista": "Paulista Neon",
+    "tempo_jogador": 21.253,
+    "tempo_cpu": 12.616,
+    "pontuacao": 1144,
+    "creditos": 8,
+    "eventos": [
+      "Obra interminável",
+      "Imposto surpresa",
+      "Imposto surpresa"
+    ],
+    "data": "2026-11-29 16:22:41"
+  }
+]
