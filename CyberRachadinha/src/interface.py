@@ -1,6 +1,7 @@
 """Interface Tkinter do CyberRachadinha; toda regra permanece nos módulos de domínio."""
 
 import time
+from pathlib import Path
 import tkinter as tk
 from tkinter import messagebox, ttk
 
@@ -46,6 +47,7 @@ class GameApp:
         self._teclas = set()
         self._resultado_salvo = False
         self._pergunta = None
+        self._imagens_personagens = {}
         self._configurar_estilo()
         self._construir_layout()
         self.root.bind_all("<KeyPress>", self._tecla_pressionada)
@@ -133,11 +135,15 @@ class GameApp:
         ttk.Button(hero, text="INICIAR CORRIDA  →", style="Accent.TButton", command=self._mostrar_personagens).pack(anchor="w")
         row = tk.Frame(self.content, bg=FUNDO)
         row.pack(fill="x")
-        for nome, frase, cor in (("Luladroid", "Companheiro, segura esse turbo!", "#25D99A"), ("BolsoTron", "O câmbio está em sigilo ultrarrápido.", "#FFB547")):
-            c = self._cartao(row, nome, frase, cor)
+        for personagem_id, p in PERSONAGENS.items():
+            c = tk.Frame(row, bg=PAINEL, padx=14, pady=12, highlightthickness=1, highlightbackground=p["cor"])
             c.pack(side="left", fill="both", expand=True, padx=(0, 12))
+            self._desenhar_avatar(c, personagem_id, max_lado=120)
+            tk.Label(c, text=p["nome"], bg=PAINEL, fg=p["cor"], font=("Segoe UI", 14, "bold")).pack(anchor="w", pady=(4, 2))
+            tk.Label(c, text=p["frase"], bg=PAINEL, fg=MUTED, font=("Segoe UI", 9)).pack(anchor="w")
         footer = tk.Label(self.content, text="Pistas brasileiras • Eventos aleatórios • Loja de melhorias • Perguntas de Python • Ranking salvo em JSON", bg=FUNDO, fg=MUTED, font=("Segoe UI", 10))
         footer.pack(anchor="w", pady=20)
+        tk.Label(self.content, text="Criadores do projeto: Eduardo Henrique | Mateus Martins | Pedro Henrique Camilo", bg=FUNDO, fg=MUTED, font=("Segoe UI", 9, "bold")).pack(anchor="w", pady=(0, 8))
 
     def _mostrar_personagens(self):
         self._limpar("Escolha seu piloto")
@@ -148,20 +154,23 @@ class GameApp:
         for personagem_id, p in PERSONAGENS.items():
             card = tk.Frame(row, bg=PAINEL, padx=24, pady=20, highlightthickness=2, highlightbackground=p["cor"])
             card.pack(side="left", fill="both", expand=True, padx=(0, 14))
-            self._desenhar_avatar(card, p)
+            self._desenhar_avatar(card, personagem_id, max_lado=210)
             tk.Label(card, text=p["nome"], bg=PAINEL, fg=p["cor"], font=("Segoe UI", 22, "bold")).pack(anchor="w", pady=(14, 4))
             tk.Label(card, text=p["frase"], bg=PAINEL, fg=MUTED, font=("Segoe UI", 11)).pack(anchor="w", pady=(0, 18))
             ttk.Button(card, text=f"CORRER COM {p['nome'].upper()}", style="Accent.TButton", command=lambda pid=personagem_id: self._selecionar_personagem(pid)).pack(anchor="w")
 
-    def _desenhar_avatar(self, pai, p):
-        canvas = tk.Canvas(pai, width=150, height=100, bg=PAINEL, highlightthickness=0)
-        canvas.pack(anchor="w")
-        canvas.create_oval(43, 4, 107, 68, fill=p["cor"], outline=p["neon"], width=3)
-        canvas.create_rectangle(54, 51, 96, 87, fill=p["cor"], outline=p["neon"], width=2)
-        canvas.create_oval(58, 23, 67, 32, fill="#10132D", outline="")
-        canvas.create_oval(83, 23, 92, 32, fill="#10132D", outline="")
-        canvas.create_arc(64, 32, 87, 53, start=200, extent=140, style="arc", outline="#10132D", width=2)
-        canvas.create_text(75, 91, text=p["simbolo"] + "-77", fill=p["neon"], font=("Segoe UI", 8, "bold"))
+    def _desenhar_avatar(self, pai, personagem_id, max_lado=210):
+        imagem = self._imagens_personagens.get((personagem_id, max_lado))
+        if imagem is None:
+            caminho = Path(__file__).resolve().parents[1] / "assets" / "personagens" / f"{personagem_id}.ppm"
+            imagem = tk.PhotoImage(file=str(caminho))
+            fator = max(1, (max(imagem.width(), imagem.height()) + max_lado - 1) // max_lado)
+            if fator > 1:
+                imagem = imagem.subsample(fator, fator)
+            self._imagens_personagens[(personagem_id, max_lado)] = imagem
+        etiqueta = tk.Label(pai, image=imagem, bg=PAINEL, highlightthickness=0)
+        etiqueta.image = imagem
+        etiqueta.pack(anchor="center", pady=(0, 6))
 
     def _selecionar_personagem(self, personagem_id):
         self.perfil["personagem"] = personagem_id
@@ -222,13 +231,17 @@ class GameApp:
     def _proxima_contagem(self):
         if self.tela != "corrida":
             return
+        self.canvas.delete("countdown")
         if self.contagem > 0:
-            self.countdown_id = self.canvas.create_text(400, 135, text=str(self.contagem), fill=OURO, font=("Segoe UI", 48, "bold"), tags="countdown")
-            self.root.after(650, self._proxima_contagem)
+            largura = max(1, self.canvas.winfo_width())
+            altura = max(1, self.canvas.winfo_height())
+            self.countdown_id = self.canvas.create_text(largura / 2, altura / 2, text=str(self.contagem), fill=OURO, font=("Segoe UI", 48, "bold"), tags="countdown")
             self.contagem -= 1
+            self.root.after(850, self._proxima_contagem)
         else:
-            self.canvas.delete("countdown")
-            self.canvas.create_text(400, 135, text="VAI!", fill=VERDE, font=("Segoe UI", 38, "bold"), tags="countdown")
+            largura = max(1, self.canvas.winfo_width())
+            altura = max(1, self.canvas.winfo_height())
+            self.canvas.create_text(largura / 2, altura / 2, text="VAI!", fill=VERDE, font=("Segoe UI", 38, "bold"), tags="countdown")
             self.corrida_ativa = True
             self._ultima_atualizacao = time.perf_counter()
             self.root.after(450, lambda: self.canvas.delete("countdown"))
@@ -311,7 +324,7 @@ class GameApp:
         canvas.create_polygon(x - 15, y - 22, x - 8, y - 31, x + 8, y - 31, x + 20, y - 13, fill="#9CEBFA", outline="")
         canvas.create_oval(x - 24, y, x - 11, y + 13, fill="#111827", outline=neon, width=2)
         canvas.create_oval(x + 18, y, x + 31, y + 13, fill="#111827", outline=neon, width=2)
-        canvas.create_text(x + 2, y - 13, text=simbolo, fill="#0B1724", font=("Segoe UI", 9, "bold"))
+        canvas.create_text(x + 2, y - 13, text=("L-13" if simbolo == "L" else "B-22"), fill="#0B1724", font=("Segoe UI", 7, "bold"))
 
     def _mostrar_escolha_evento(self, evento):
         for filho in self.event_actions.winfo_children():

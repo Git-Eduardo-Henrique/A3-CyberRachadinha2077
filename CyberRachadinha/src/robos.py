@@ -6,8 +6,8 @@ from dataclasses import dataclass, field
 PERSONAGENS = {
     "luladroid": {
         "nome": "Luladroid",
-        "cor": "#25D99A",
-        "neon": "#8CFFD6",
+        "cor": "#E52435",
+        "neon": "#FF6673",
         "simbolo": "L",
         "aceleracao": 1.03,
         "velocidade_maxima": 37.0,
@@ -15,8 +15,8 @@ PERSONAGENS = {
     },
     "bolsotron": {
         "nome": "BolsoTron",
-        "cor": "#FFB547",
-        "neon": "#FFE5A8",
+        "cor": "#20D95A",
+        "neon": "#8BFF9F",
         "simbolo": "B",
         "aceleracao": 1.0,
         "velocidade_maxima": 38.0,
