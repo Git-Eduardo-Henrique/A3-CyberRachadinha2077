@@ -1,0 +1,53 @@
+{
+  "nome": "Piloto",
+  "personagem": "luladroid",
+  "pista": "rio",
+  "creditos": 24,
+  "inventario": {
+    "nitro": 0,
+    "turbo": 0,
+    "escudo": 0
+  },
+  "melhorias": {
+    "motor": 0,
+    "pneus": 0,
+    "tanque": 0
+  },
+  "estatisticas": {
+    "corridas": 2,
+    "vitorias": 1,
+    "derrotas": 1,
+    "empates": 0,
+    "pontos_totais": 1892,
+    "acertos": 1,
+    "erros": 1,
+    "creditos_ganhos_total": 19,
+    "obstaculos_desviados": 29,
+    "colisoes": 2,
+    "pickups": 20
+  },
+  "melhores_tempos": {
+    "sao_paulo": 28.884
+  },
+  "desafios_concluidos": [
+    "S17"
+  ],
+  "historico": [
+    {
+      "data": "2026-11-30 20:40",
+      "pista": "sao_paulo",
+      "personagem": "bolsotron",
+      "resultado": "vitoria",
+      "pontos": 1367,
+      "tempo": 28.884
+    },
+    {
+      "data": "2026-11-30 20:44",
+      "pista": "rio",
+      "personagem": "luladroid",
+      "resultado": "derrota",
+      "pontos": 525,
+      "tempo": null
+    }
+  ]
+}

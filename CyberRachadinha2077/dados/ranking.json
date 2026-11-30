@@ -1,0 +1,22 @@
+[
+  {
+    "nome": "Piloto",
+    "personagem": "bolsotron",
+    "pista": "sao_paulo",
+    "resultado": "vitoria",
+    "dificuldade": "normal",
+    "tempo": 28.884,
+    "pontos": 1367,
+    "data": "2026-11-30 20:40"
+  },
+  {
+    "nome": "Piloto",
+    "personagem": "luladroid",
+    "pista": "rio",
+    "resultado": "derrota",
+    "dificuldade": "normal",
+    "tempo": null,
+    "pontos": 525,
+    "data": "2026-11-30 20:44"
+  }
+]

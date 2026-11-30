@@ -1,1 +1,0 @@
-"""CyberRachadinha game package."""
