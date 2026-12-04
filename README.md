@@ -1,10 +1,12 @@
-# 🤖 CyberRachadinha 2077
+# CyberRachadinha 2077
 
-**O futuro chegou. Os problemas continuam. E agora até os robôs querem uma rachadinha.**
+**O futuro chegou. Os candidatos acabaram. A solução? Transformá-los em ciborgues.**
 
-Um jogo de corrida de robôs desenvolvido em Python, ambientado em um Brasil futurista de 2077. Aqui, dois grandes representantes da política nacional, **Luladroid** e **BolsoTron**, disputam corridas cheias de obstáculos, eventos aleatórios, impostos e promessas que talvez nunca sejam cumpridas.
+Após ambos os partidos ficarem sem candidatos para a eleição de 2077, dois projetos foram colocados em prática: **Luladroid**, desenvolvido em parceria com a Positivo Labs System e a Multilaser Tech, e **BolsoTron**, um projeto de Bill Gates em parceria com a Microsoft.
 
-O projeto começou como uma corrida simples no terminal e evoluiu para um jogo completo com interface gráfica, sistemas de progressão e muito humor brasileiro.
+O objetivo? Ressuscitar os antigos candidatos em corpos cibernéticos para disputar a presidência do Brasil. Afinal, desde a Constituição de 2072, a eleição deixou de ser uma votação e virou literalmente uma corrida.
+
+Que vença o melhor. Ou quem tiver menos impostos no caminho.
 
 ## 🕹️ Sobre o projeto
 
@@ -100,4 +102,3 @@ Este projeto é uma obra de ficção e sátira. Os personagens, acontecimentos e
 ---
 
 Desenvolvido como projeto acadêmico.  
-**Bem-vindo ao Brasil de 2077. Boa sorte na corrida!** 🏁
